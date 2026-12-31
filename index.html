@@ -332,7 +332,7 @@
     </footer>
   </main>
 
-  <!-- 1-STEP FOLLOW GATE ON LOAD (FOLLOW @crlaze ONLY · ZERO COPY-LINK · ZERO CLOSE · ZERO BYPASS) -->
+  <!-- FULL 2-STEP HARD GATE ON LOAD (SHARE -> COPY LINK + FOLLOW @crlaze · ZERO OPEN POST · ZERO CLOSE · ZERO BYPASS) -->
   <div class="gate-bg" id="passModal" role="dialog" aria-modal="true" aria-labelledby="pmTitle">
     <div class="gate-card">
       <div class="gate-banner">
@@ -351,24 +351,61 @@
           <span class="ga-pill mono">33 ROLES + PASTE</span>
         </div>
 
-        <h3 class="gate-title" id="pmTitle">Follow @crlaze to support dev</h3>
-        <p class="gate-sub">100% free access to all 33 career resumes, live custom resume scanner, 2027-proof rewrites, and PNG card export.</p>
+        <h3 class="gate-title" id="pmTitle">Unlock the 2027 Anthropic Resume Redactor</h3>
+        <p class="gate-sub">Instant browser access to all 33 career resumes, live custom resume paste scanner, 2027-proof rewrites, and PNG card export.</p>
 
-        <div id="pmStepFollow">
-          <p class="gate-hint" style="margin-top:12px;">Tap Follow below to support the dev.</p>
+        <div class="gate-tiles">
+          <div class="gt-tile" id="pmTile1">
+            <span class="gt-ico">♥</span>
+            <div><div class="gt-lbl">Like &amp; Save</div><div class="gt-sub">Bookmark for 2027</div></div>
+          </div>
+          <div class="gt-tile" id="pmTile2">
+            <span class="gt-ico">↗</span>
+            <div><div class="gt-lbl">Share → Copy link</div><div class="gt-sub">Includes ?s= tag</div></div>
+          </div>
+        </div>
+
+        <div class="gate-prog">
+          <span class="gp-seg active" id="pmSeg1"></span>
+          <span class="gp-seg" id="pmSeg2"></span>
+        </div>
+
+        <!-- Step 1: Share -> Copy link (?s= check · ZERO Open post link · ZERO close button) -->
+        <div id="pmStep1">
+          <div class="gate-row-hdr">
+            <span>Step 1 · Paste @crlaze post share link</span>
+          </div>
+          <p class="gate-hint">On the <b>@crlaze</b> post you came from, tap <b>Share → Copy link</b> (includes <b>?s=</b>), then paste it below.</p>
+          <div class="gate-input-box">
+            <input id="pmUrlInput" type="text" placeholder="x.com/crlaze/status/...?s=20" autocomplete="off" />
+            <button class="gate-paste" id="pmPasteBtn" type="button">Paste</button>
+          </div>
+          <div class="gate-err" id="pmErr"></div>
+          <button class="gate-cta" id="pmContinueBtn" type="button">Continue to Step 2 →</button>
+        </div>
+
+        <!-- Step 2: Follow @crlaze -->
+        <div id="pmStep2" class="hidden">
+          <div class="gate-row-hdr">
+            <span>Step 2 · Follow @crlaze on X</span>
+            <span class="mono" style="color:var(--green);font-size:11px;">Step 1 Verified ✓</span>
+          </div>
+          <p class="gate-hint">Tap Follow below to unlock your <b>2027 Resume Redactor Pass</b> automatically in 4 seconds.</p>
           <a class="gate-cta" id="pmFollowBtn" href="https://x.com/intent/follow?screen_name=crlaze" target="_blank" rel="noopener" style="margin-top:12px;">Follow @crlaze on X ↗</a>
           <div class="gate-verify hidden" id="pmVerifyWrap">
             <div class="gv-bar"><div class="gv-fill" id="pmVerifyFill"></div></div>
             <div class="gv-txt mono" id="pmVerifyTxt">Verifying @crlaze follow...</div>
           </div>
+          <button class="gate-back" id="pmBackBtn" type="button">← Back to Step 1</button>
         </div>
 
+        <!-- Done -->
         <div id="pmDone" class="hidden">
           <div class="gate-row-hdr" style="margin-top:14px;">
-            <span style="color:var(--green);">✓ Thanks for supporting dev</span>
-            <span class="mono" style="font-size:11px;color:var(--terra-hi);">33 ROLES READY</span>
+            <span style="color:var(--green);">✓ 2027 Redactor Cleared</span>
+            <span class="mono" style="font-size:11px;color:var(--terra-hi);">33 ROLES OPEN</span>
           </div>
-          <p class="gate-hint" style="margin-top:8px;">All 33 career resumes, local resume paste scanner, 2027-proof rewrites, and PNG card export are ready.</p>
+          <p class="gate-hint" style="margin-top:8px;">All 33 career resumes, local resume paste scanner, 2027-proof rewrites, and PNG card export are now unlocked.</p>
           <button class="gate-cta" id="pmEnterBtn" type="button" style="margin-top:14px;">Redact My Resume →</button>
         </div>
       </div>
@@ -377,8 +414,8 @@
 
   <div class="toast" id="toast"></div>
 
-  <script src="roles.js?v=2"></script>
-  <script src="audio.js?v=2"></script>
-  <script src="app.js?v=2"></script>
+  <script src="roles.js?v=3"></script>
+  <script src="audio.js?v=3"></script>
+  <script src="app.js?v=3"></script>
 </body>
 </html>

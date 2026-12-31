@@ -1463,6 +1463,48 @@ body {
   line-height: 1.48;
   color: var(--ink-2);
 }
+.gate-tiles {
+  margin-top: 14px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.gt-tile {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 9px 11px;
+  border-radius: 11px;
+  background: var(--desk);
+  border: 1px solid var(--line);
+}
+.gt-tile.done { background: var(--green-soft); border-color: var(--green-border); }
+.gt-ico {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  color: var(--terra-hi);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+.gt-tile.done .gt-ico { background: var(--green); color: #FFF; border-color: var(--green); }
+.gt-lbl { font-size: 12.5px; font-weight: 700; color: var(--ink); line-height: 1.15; }
+.gt-sub { font-size: 10.5px; color: var(--muted); margin-top: 2px; }
+.gate-prog {
+  margin-top: 14px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 7px;
+}
+.gp-seg { height: 4px; border-radius: 999px; background: var(--desk-2); }
+.gp-seg.active { background: var(--terra); }
+.gp-seg.done { background: var(--green); }
 .gate-row-hdr {
   margin-top: 14px;
   display: flex;
@@ -1473,6 +1515,50 @@ body {
   color: var(--ink);
 }
 .gate-hint { margin-top: 5px; font-size: 12.5px; line-height: 1.45; color: var(--ink-2); }
+.gate-input-box {
+  margin-top: 10px;
+  display: flex;
+  align-items: center;
+  background: #FFFFFF;
+  border: 1.5px solid var(--ink);
+  border-radius: 11px;
+  padding: 4px 5px 4px 12px;
+}
+.gate-input-box input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--ink);
+  font-family: var(--mono);
+  font-size: 12.5px;
+  padding: 9px 6px 9px 0;
+}
+.gate-paste {
+  padding: 7px 12px;
+  border-radius: 8px;
+  background: var(--desk);
+  border: 1px solid var(--line);
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.gate-paste:hover { background: var(--desk-2); }
+.gate-err { margin-top: 7px; min-height: 17px; font-size: 12px; font-weight: 600; color: var(--red); }
+.gate-back {
+  margin-top: 9px;
+  width: 100%;
+  height: 38px;
+  border-radius: 10px;
+  background: var(--desk);
+  border: 1px solid var(--line);
+  color: var(--ink-2);
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
 .gate-cta {
   margin-top: 6px;
   width: 100%;
