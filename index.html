@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>shredmycv.app · Anthropic Resume Redactor (2027)</title>
+  <meta name="description" content="Anthropic mapped every work task Claude automates. Pick your role or paste your resume and watch a red marker cross out the lines AI already does, plus get 2027-proof rewrites." />
+  <meta property="og:title" content="shredmycv.app · Watch Claude Cross Out Your Resume" />
+  <meta property="og:description" content="Pick your role or paste your real resume and watch a red marker cross out every line Claude already automates under the Anthropic Economic Index." />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,500;1,6..72,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=1" />
+  <script>
+    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+  </script>
+  <script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+  <!-- STICKY EDITORIAL MASTHEAD -->
+  <header class="topbar">
+    <div class="topbar-in">
+      <a class="brand" href="#top">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none">
+            <rect x="4" y="2.5" width="16" height="19" rx="2.5" stroke="#FAF6EC" stroke-width="2"/>
+            <path d="M7.5 8.5H14.5" stroke="#FAF6EC" stroke-width="1.8" stroke-linecap="round"/>
+            <path d="M6.5 13.5L17.5 12" stroke="#EF4444" stroke-width="3.2" stroke-linecap="round"/>
+            <path d="M6.5 17.2L16.5 16.2" stroke="#EF4444" stroke-width="3.2" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="brand-name">shredmycv.app</span>
+        <span class="brand-tag mono">ANTHROPIC AEI · O*NET 2027</span>
+      </a>
+
+      <nav class="nav-tabs" aria-label="Sections">
+        <a class="nav-tab active" href="#redactorDesk">Redactor Desk</a>
+        <a class="nav-tab" href="#pasteSection">Paste My Resume</a>
+        <a class="nav-tab" href="#rankingsSection">33-Role Index</a>
+      </nav>
+
+      <div class="top-actions">
+        <button class="sfx-btn" id="sfxToggle" type="button" title="Toggle marker & stamp audio">
+          <span class="sfx-dot"></span>
+          <span id="sfxLabel">MARKER SFX</span>
+        </button>
+        <button class="rand-btn" id="randomRoleBtn" type="button">Random Role ↻</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap" id="top">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="eyebrow mono">
+        <span class="eyebrow-dot"></span>
+        ANTHROPIC ECONOMIC INDEX 2026-2027 · O*NET TASK TAXONOMY · 33 ROLES + LIVE CUSTOM PASTE
+      </div>
+      <h1 class="hero-title">
+        Anthropic mapped every task Claude automates.<br />
+        <em>Watch it cross out your resume.</em>
+      </h1>
+      <p class="hero-sub">
+        Pick from <strong>33 real career resumes</strong> or <strong>paste your own bullets</strong>. A red marker crosses out every line Claude already executes end-to-end, stamps your verdict, and rewrites the rest for 2027.
+      </p>
+
+      <!-- SEARCH + PASTE TRIGGER -->
+      <div class="controls-bar">
+        <div class="search-shell">
+          <div class="search-box">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#6C675E" stroke-width="2.2" stroke-linecap="round">
+              <circle cx="11" cy="11" r="7.5"/>
+              <path d="M20 20L16.6 16.6"/>
+            </svg>
+            <input id="roleSearch" type="text" autocomplete="off" placeholder="Search 33 roles: Software Engineer, Copywriter, Lawyer, Nurse, Electrician..." aria-label="Search roles" />
+            <span class="search-count mono">33 ROLES</span>
+          </div>
+          <div class="search-dropdown hidden" id="searchDropdown"></div>
+        </div>
+        <button class="paste-open-btn" id="jumpPasteBtn" type="button">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/>
+            <rect x="8" y="2" width="8" height="4" rx="1"/>
+          </svg>
+          Paste My Resume
+        </button>
+      </div>
+
+      <!-- QUICK ROLE PILLS -->
+      <div class="pills-row" id="quickPills"></div>
+    </section>
+
+    <!-- SECTION 1: PHYSICAL REDACTOR DESK -->
+    <section id="redactorDesk">
+      <div class="desk-toolbar">
+        <div class="dt-left">
+          <span class="dossier-id mono" id="dossierCode">AUDIT // AEI-2027-SWE</span>
+          <div class="mode-switch" role="tablist" aria-label="Resume display mode">
+            <button class="mode-btn mode-redact active" id="btnModeRedact" type="button">Red Marker Audit</button>
+            <button class="mode-btn mode-rewrite" id="btnModeRewrite" type="button">2027-Proof Rewrites</button>
+          </div>
+        </div>
+        <div class="dt-actions">
+          <button class="act-btn" id="replayMarkerBtn" type="button">↺ Re-Redact Live</button>
+          <button class="act-btn primary" id="exportPngBtn" type="button">↓ Save PNG Card</button>
+          <a class="act-btn dark" id="shareXBtn" href="#" target="_blank" rel="noopener">Share on X ↗</a>
+        </div>
+      </div>
+
+      <div class="workspace">
+        <!-- LEFT: TACTILE COTTON-PAPER RESUME SHEET -->
+        <div class="paper-stage">
+          <div class="paper-underlay" aria-hidden="true"></div>
+          <article class="resume-sheet" id="resumeSheet">
+            <!-- Physical Metallic Paperclip SVG -->
+            <svg class="paper-clip" viewBox="0 0 28 52" fill="none" aria-hidden="true">
+              <path d="M9 6V38C9 43 13 46 17.5 46C22 46 25 42.5 25 37.5V12C25 7.5 21.5 4 17 4C12.5 4 9 7.5 9 12V34C9 36.8 11.2 39 14 39C16.8 39 19 36.8 19 34V15" stroke="#57534E" stroke-width="2.2" stroke-linecap="round"/>
+            </svg>
+
+            <!-- Physical Red Sharpie Marker Pen SVG (Animated across automated lines) -->
+            <div class="marker-pen" id="markerPen" aria-hidden="true">
+              <svg width="96" height="96" viewBox="0 0 96 96" fill="none">
+                <g transform="rotate(-38 14 82)">
+                  <!-- Marker Felt Chisel Tip -->
+                  <path d="M12 82L22 72L27 77L15 84Z" fill="#B91C1C"/>
+                  <!-- Black Grip Collar -->
+                  <rect x="22" y="65" width="12" height="14" rx="2" fill="#1C1917"/>
+                  <!-- Red Barrel Body -->
+                  <rect x="33" y="62" width="52" height="20" rx="4" fill="#DC2626" stroke="#7F1D1D" stroke-width="1.5"/>
+                  <rect x="39" y="66" width="38" height="4" rx="2" fill="#F87171" opacity="0.55"/>
+                  <text x="41" y="76" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="7" font-weight="800" letter-spacing="0.08em">REDACT</text>
+                  <!-- End Cap -->
+                  <rect x="83" y="63" width="9" height="18" rx="3" fill="#1C1917"/>
+                </g>
+              </svg>
+            </div>
+
+            <!-- Slammed Verdict Rubber Stamp -->
+            <div class="verdict-stamp tier-risk" id="verdictStamp" aria-live="polite">
+              <div class="vs-top mono">ANTHROPIC AEI · 2027 AUDIT</div>
+              <div class="vs-main" id="stampMain">63% REDACTED</div>
+              <div class="vs-sub mono" id="stampSub">VERDICT: AT RISK</div>
+            </div>
+
+            <div class="paper-meta-strip mono">
+              <span id="paperExhibit">EXHIBIT A // CURRICULUM VITAE</span>
+              <span class="paper-mode-pill" id="paperModeBadge">RED MARKER AUDIT</span>
+            </div>
+
+            <header class="cv-header">
+              <div>
+                <h2 class="cv-name" id="cvName">Alex Rivera</h2>
+                <div class="cv-role-line" id="cvRole">Software Engineer</div>
+                <div class="cv-contact mono">
+                  <span id="cvLocation">San Francisco, CA</span>
+                  <span>·</span>
+                  <span id="cvEmail">alex.rivera@devmail.io</span>
+                  <span>·</span>
+                  <span id="cvSalary" style="color:var(--ink);font-weight:700;">$168k median</span>
+                </div>
+              </div>
+            </header>
+
+            <div class="cv-sec-head">
+              <span class="cv-sec-title mono">EXPERIENCE &amp; WORK TASKS</span>
+              <span class="cv-sec-dates mono" id="cvHint">Click any line to inspect rewrite →</span>
+            </div>
+            <div class="cv-company-row">
+              <div class="cv-company" id="cvCompany">CloudScale Systems · Senior Full-Stack Engineer</div>
+              <div class="cv-tenure mono" id="cvTenure">2023 - Present</div>
+            </div>
+
+            <ul class="cv-bullets" id="cvBullets"></ul>
+
+            <div class="cv-sec-head" style="margin-top:18px;">
+              <span class="cv-sec-title mono">CORE SKILLS EXPOSURE</span>
+              <span class="cv-sec-dates mono">Crossed = Claude-commoditized · Green = Moat</span>
+            </div>
+            <div class="cv-skills-row" id="cvSkills"></div>
+
+            <div class="paper-foot mono">
+              <span>ANTHROPIC ECONOMIC INDEX · O*NET TASK MAPPING</span>
+              <span>shredmycv.app</span>
+            </div>
+          </article>
+        </div>
+
+        <!-- RIGHT: ANTHROPIC AEI AUDIT DOSSIER & LINE INSPECTOR -->
+        <aside class="audit-col">
+          <div class="audit-card">
+            <div class="audit-k mono">ANTHROPIC ECONOMIC INDEX AUDIT</div>
+            <div class="audit-verdict-row">
+              <div class="audit-big high" id="auditBigPct">63%</div>
+              <span class="audit-badge high mono" id="auditVerdictPill">5 OF 8 LINES REDACTED</span>
+            </div>
+
+            <div class="split-bar" aria-label="Task exposure breakdown">
+              <div class="sb-auto" id="barAuto" style="width:63%"></div>
+              <div class="sb-aug" id="barAug" style="width:12%"></div>
+              <div class="sb-hum" id="barHum" style="width:25%"></div>
+            </div>
+
+            <div class="split-legend">
+              <div class="sl-item">
+                <div class="sl-top"><span class="sl-dot" style="background:var(--red);"></span>REDACTED</div>
+                <div class="sl-val" id="cntAuto">5 lines</div>
+              </div>
+              <div class="sl-item">
+                <div class="sl-top"><span class="sl-dot" style="background:var(--terra);"></span>AUGMENT</div>
+                <div class="sl-val" id="cntAug">1 line</div>
+              </div>
+              <div class="sl-item">
+                <div class="sl-top"><span class="sl-dot" style="background:var(--green-hi);"></span>SURVIVED</div>
+                <div class="sl-val" id="cntHum">2 lines</div>
+              </div>
+            </div>
+
+            <div class="metrics-grid">
+              <div class="m-box">
+                <div class="m-lbl mono">O*NET AI EXPOSURE</div>
+                <div class="m-num" id="mAei">79.4%</div>
+                <div class="m-sub">Anthropic AEI score</div>
+              </div>
+              <div class="m-box">
+                <div class="m-lbl mono">AUGMENTATION LIFT</div>
+                <div class="m-num" style="color:var(--green-hi);">+20%</div>
+                <div class="m-sub">Anthropic Undercurrents</div>
+              </div>
+            </div>
+
+            <p class="audit-note" id="auditSummary"></p>
+          </div>
+
+          <!-- LINE-BY-LINE AUTOPSY & 2027-PROOF REWRITE INSPECTOR -->
+          <div class="inspector-card">
+            <div class="insp-head">
+              <span class="audit-k mono" style="margin-bottom:0;" id="inspOnet">O*NET 15-1252 · LINE #1 AUTOPSY</span>
+              <span class="b-tag tag-auto" id="inspStatusTag" style="opacity:1;transform:none;">CLAUDE · 94% AUTO</span>
+            </div>
+
+            <div class="insp-quote is-auto" id="inspQuote"></div>
+
+            <div class="insp-why-lbl mono">WHY ANTHROPIC AEI FLAGS THIS LINE</div>
+            <p class="insp-why" id="inspWhy"></p>
+
+            <div class="insp-rewrite-box">
+              <div class="insp-rw-top">
+                <span class="insp-rw-lbl mono">✦ 2027-PROOF HUMAN-MOAT REWRITE</span>
+                <button class="copy-mini" id="copyRewriteBtn" type="button">Copy Line</button>
+              </div>
+              <div class="insp-rw-txt" id="inspRewrite"></div>
+            </div>
+
+            <button class="insp-cta" id="toggleAllRewritesBtn" type="button">Apply All 2027-Proof Rewrites on Paper →</button>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- SECTION 2: PASTE YOUR OWN RESUME LIVE -->
+    <section class="panel-sec" id="pasteSection">
+      <div class="sec-head">
+        <div>
+          <div class="sec-k mono">100% LOCAL IN-BROWSER SCAN · ZERO SERVER UPLOAD</div>
+          <h2 class="sec-h2">Paste your <em>actual resume</em></h2>
+        </div>
+        <div class="sample-chips">
+          <span class="sample-lbl">Try a sample:</span>
+          <button class="sample-btn" data-sample="juniorDev" type="button">Junior React Dev</button>
+          <button class="sample-btn" data-sample="marketingCoord" type="button">Content Marketer</button>
+          <button class="sample-btn" data-sample="bizOps" type="button">Finance / BizOps</button>
+        </div>
+      </div>
+
+      <div class="paste-card">
+        <div class="paste-top">
+          <input class="p-input" id="pasteName" type="text" placeholder="Your name (optional, e.g. Jordan Lee)" />
+          <input class="p-input" id="pasteRole" type="text" placeholder="Your target title (e.g. Product Marketing Manager)" />
+          <button class="paste-open-btn" id="runPasteAuditBtn" type="button" style="height:42px;">Redact My Resume →</button>
+        </div>
+        <textarea class="p-textarea" id="pasteBullets" placeholder="Paste 4 to 10 bullet points from your resume (one bullet per line):&#10;- Built React components and Node.js REST API endpoints for internal billing tools&#10;- Wrote weekly SQL queries and Tableau dashboards for leadership meetings&#10;- Negotiated multi-year enterprise contracts directly with Fortune 500 buyers"></textarea>
+        <div class="paste-foot">
+          <span class="privacy-note mono">PRIVACY: Your resume text never leaves your browser tab. Analyzed locally against 150+ Anthropic O*NET task patterns.</span>
+          <button class="act-btn" id="clearPasteBtn" type="button">Clear Text</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: 24-ROLE ANTHROPIC AEI EXPOSURE INDEX -->
+    <section class="panel-sec" id="rankingsSection">
+      <div class="sec-head">
+        <div>
+          <div class="sec-k mono">COMPLETE 2027 EXPOSURE LEDGER · CLICK ANY ROLE TO REDACT LIVE</div>
+          <h2 class="sec-h2">Most Cooked vs. <em>AI-Proof</em> Resumes</h2>
+        </div>
+        <div class="rank-filters" id="rankFilters">
+          <button class="rf-btn active" data-filter="all" type="button">All 33 Roles</button>
+          <button class="rf-btn" data-filter="Tech & Data" type="button">Tech &amp; Data</button>
+          <button class="rf-btn" data-filter="Business & Finance" type="button">Business &amp; Finance</button>
+          <button class="rf-btn" data-filter="Creative & Legal" type="button">Creative &amp; Legal</button>
+          <button class="rf-btn" data-filter="Physical & Clinical" type="button">Physical &amp; Clinical</button>
+          <button class="rf-btn" data-filter="cooked" type="button">Most Cooked</button>
+          <button class="rf-btn" data-filter="proof" type="button">AI-Proof</button>
+        </div>
+      </div>
+
+      <div class="rank-table-wrap">
+        <table class="rank-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Role</th>
+              <th>Bullets Redacted</th>
+              <th>Anthropic AEI</th>
+              <th>Auto / Augment / Moat</th>
+              <th>2027 Verdict</th>
+            </tr>
+          </thead>
+          <tbody id="rankTbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div>
+        <b>shredmycv.app</b> · Grounded in the <b>Anthropic Economic Index</b> (O*NET task automation taxonomy &amp; Dec 2026 <i>Undercurrents</i> report). Curated by <a href="https://x.com/crlaze" target="_blank" rel="noopener" style="color:var(--terra-hi);font-weight:700;text-decoration:none;">@crlaze</a>.
+      </div>
+      <div class="mono">Independent interactive audit · Not affiliated with Anthropic PBC</div>
+    </footer>
+  </main>
+
+  <!-- 1-STEP FOLLOW GATE ON LOAD (FOLLOW @crlaze ONLY · ZERO COPY-LINK · ZERO CLOSE · ZERO BYPASS) -->
+  <div class="gate-bg" id="passModal" role="dialog" aria-modal="true" aria-labelledby="pmTitle">
+    <div class="gate-card">
+      <div class="gate-banner">
+        <span class="gate-seal mono">✦ HR AUDIT DESK · 33 ROLES · ANTHROPIC AEI</span>
+        <span class="gate-stamp-mini mono">2027 REDACT</span>
+      </div>
+      <div class="gate-body">
+        <div class="gate-author">
+          <div class="ga-left">
+            <img src="avatar.jpg" alt="Crláze" />
+            <div>
+              <div class="ga-name">Crláze</div>
+              <div class="ga-handle mono">@crlaze · shredmycv.app</div>
+            </div>
+          </div>
+          <span class="ga-pill mono">33 ROLES + PASTE</span>
+        </div>
+
+        <h3 class="gate-title" id="pmTitle">Follow @crlaze to support dev</h3>
+        <p class="gate-sub">100% free access to all 33 career resumes, live custom resume scanner, 2027-proof rewrites, and PNG card export.</p>
+
+        <div id="pmStepFollow">
+          <p class="gate-hint" style="margin-top:12px;">Tap Follow below to support the dev.</p>
+          <a class="gate-cta" id="pmFollowBtn" href="https://x.com/intent/follow?screen_name=crlaze" target="_blank" rel="noopener" style="margin-top:12px;">Follow @crlaze on X ↗</a>
+          <div class="gate-verify hidden" id="pmVerifyWrap">
+            <div class="gv-bar"><div class="gv-fill" id="pmVerifyFill"></div></div>
+            <div class="gv-txt mono" id="pmVerifyTxt">Verifying @crlaze follow...</div>
+          </div>
+        </div>
+
+        <div id="pmDone" class="hidden">
+          <div class="gate-row-hdr" style="margin-top:14px;">
+            <span style="color:var(--green);">✓ Thanks for supporting dev</span>
+            <span class="mono" style="font-size:11px;color:var(--terra-hi);">33 ROLES READY</span>
+          </div>
+          <p class="gate-hint" style="margin-top:8px;">All 33 career resumes, local resume paste scanner, 2027-proof rewrites, and PNG card export are ready.</p>
+          <button class="gate-cta" id="pmEnterBtn" type="button" style="margin-top:14px;">Redact My Resume →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="roles.js?v=2"></script>
+  <script src="audio.js?v=2"></script>
+  <script src="app.js?v=2"></script>
+</body>
+</html>

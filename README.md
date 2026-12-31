@@ -1,1 +1,0 @@
-# shredmycv-app
